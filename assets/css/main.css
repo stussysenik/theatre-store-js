@@ -1,0 +1,247 @@
+/* ============================================================
+   theatre — design system (light theme)
+   A creative-coding scene store. Warm paper + ink, mono accents.
+   ============================================================ */
+
+:root {
+  /* ---- palette: warm paper ---- */
+  --bg: #f4f1ea;
+  --bg-raised: #fbfaf6;
+  --bg-sunken: #ebe7dd;
+  --ink: #14110d;
+  --ink-soft: #4a443a;
+  --ink-faint: #8a8272;
+  --ink-muted: #b3ac9c;
+
+  --line: #ddd6c8;
+  --line-strong: #c4bbab;
+
+  /* ---- accent: signal amber ---- */
+  --accent: #d95700;
+  --accent-ink: #fff8f0;
+  --accent-soft: #f6e4d4;
+
+  /* ---- semantic ---- */
+  --ok: #1f7a4d;
+  --warn: #b87700;
+
+  /* ---- type ---- */
+  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---- spacing scale (4px base) ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 16px;
+
+  --shadow: 0 1px 2px rgba(20, 17, 13, 0.04), 0 4px 16px rgba(20, 17, 13, 0.05);
+  --shadow-lg: 0 2px 4px rgba(20, 17, 13, 0.05), 0 12px 40px rgba(20, 17, 13, 0.09);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 120ms;
+  --t-med: 220ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 80% 0%, rgba(217, 87, 0, 0.04), transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(20, 17, 13, 0.03), transparent 50%);
+  min-height: 100dvh;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+img, canvas { display: block; max-width: 100%; }
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---- layout primitives ---- */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--s-5);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* ---- surface / card ---- */
+
+.surface {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ---- buttons ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  height: 38px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raised);
+  color: var(--ink);
+}
+
+.btn:hover { background: var(--bg-sunken); border-color: var(--ink-faint); }
+.btn:active { transform: translateY(1px); }
+
+.btn--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.btn--primary:hover { background: var(--ink-soft); border-color: var(--ink-soft); }
+
+.btn--accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn--accent:hover { filter: brightness(1.08); border-color: var(--accent); }
+
+.btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-soft);
+}
+.btn--ghost:hover { background: var(--bg-sunken); color: var(--ink); }
+
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* ---- chip / tag ---- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 2px var(--s-2);
+  height: 22px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: var(--bg-sunken);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  text-transform: lowercase;
+}
+
+.chip--accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+/* ---- mono label ---- */
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+
+/* ---- divider ---- */
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}
+
+/* ---- focus ring ---- */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---- motion guard ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---- utility ---- */
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grow { flex: 1; }
+.center { display: grid; place-items: center; }
+.muted { color: var(--ink-faint); }
